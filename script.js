@@ -1,31 +1,15 @@
 /* ================================
-   Personal Portfolio — script.js
+   DigiStore — script.js
    ================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Footer Year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Theme Toggle (with persistence) ---------- */
-  const themeToggle = document.getElementById("themeToggle");
-  const savedTheme = localStorage.getItem("theme");
-
-  if (savedTheme === "dark") {
-    document.documentElement.setAttribute("data-theme", "dark");
-    themeToggle.textContent = "☀️";
-  }
-
-  themeToggle.addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      document.documentElement.removeAttribute("data-theme");
-      themeToggle.textContent = "🌙";
-      localStorage.setItem("theme", "light");
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-      themeToggle.textContent = "☀️";
-      localStorage.setItem("theme", "dark");
-    }
+  /* ---------- Navbar shadow on scroll ---------- */
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 20);
   });
 
   /* ---------- Mobile Menu ---------- */
@@ -45,15 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ---------- Navbar shadow on scroll ---------- */
-  const navbar = document.getElementById("navbar");
-  window.addEventListener("scroll", () => {
-    navbar.classList.toggle("scrolled", window.scrollY > 20);
-  });
-
   /* ---------- Typing effect ---------- */
   const typedEl = document.getElementById("typed");
-  const words = ["web experiences.", "clean interfaces.", "fast websites.", "cool ideas."];
+  const words = ["creators.", "developers.", "designers.", "startups."];
   let wordIndex = 0;
   let charIndex = 0;
   let deleting = false;
@@ -70,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let delay = deleting ? 50 : 110;
 
     if (!deleting && charIndex === current.length) {
-      delay = 1600; // pause at full word
+      delay = 1600;
       deleting = true;
     } else if (deleting && charIndex === 0) {
       deleting = false;
@@ -81,47 +59,117 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   type();
 
-  /* ---------- Projects data + rendering ---------- */
-  const projects = [
-    { title: "Nova Dashboard", desc: "Analytics dashboard with real-time charts.", cat: "web", tags: ["React", "Chart.js"], color: "#6c5ce7" },
-    { title: "Foodie App", desc: "Recipe discovery mobile app with search.", cat: "app", tags: ["React Native", "API"], color: "#00b894" },
-    { title: "Brand Kit", desc: "Complete visual identity for a startup.", cat: "design", tags: ["Figma", "Branding"], color: "#e17055" },
-    { title: "ShopEase", desc: "E-commerce storefront with cart & checkout.", cat: "web", tags: ["JavaScript", "CSS"], color: "#0984e3" },
-    { title: "Fit Tracker", desc: "Workout tracking app with progress stats.", cat: "app", tags: ["Flutter", "Firebase"], color: "#fdcb6e" },
-    { title: "Portfolio UI", desc: "Minimalist portfolio design concept.", cat: "design", tags: ["Figma", "UI/UX"], color: "#a29bfe" },
+  /* ---------- Products data + rendering ---------- */
+  const products = [
+    { title: "SaaS Dashboard Kit", desc: "Complete dashboard UI kit with 200+ components for your next web app.", cat: "ui-kits", tags: ["Figma", "React"], price: 49, oldPrice: 79, color: "#6366f1", icon: "📊", badge: "Best Seller" },
+    { title: "Portfolio Templates", desc: "Minimalist portfolio templates with smooth animations and clean design.", cat: "templates", tags: ["HTML", "CSS"], price: 29, oldPrice: null, color: "#8b5cf6", icon: "💼", badge: "New" },
+    { title: "Iconify Pack", desc: "Over 5,000 pixel-perfect icons in multiple formats and styles.", cat: "icons", tags: ["SVG", "PNG"], price: 19, oldPrice: 39, color: "#ec4899", icon: "🎨", badge: "Sale" },
+    { title: "E-Commerce Theme", desc: "High-converting e-commerce template with cart, checkout, and product pages.", cat: "templates", tags: ["HTML", "JS"], price: 59, oldPrice: null, color: "#06b6d4", icon: "🛒", badge: null },
+    { title: "Design System", desc: "Comprehensive design system with tokens, components, and patterns.", cat: "ui-kits", tags: ["Figma", "Sketch"], price: 79, oldPrice: 99, color: "#f59e0b", icon: "🎯", badge: "Sale" },
+    { title: "Workflow Toolkit", desc: "Boost your productivity with our collection of productivity tools and templates.", cat: "tools", tags: ["Notion", "Excel"], price: 24, oldPrice: null, color: "#10b981", icon: "⚡", badge: null },
+    { title: "3D Icon Set", desc: "Beautiful 3D icons and illustrations for modern web and mobile apps.", cat: "icons", tags: ["Blender", "PNG"], price: 34, oldPrice: 49, color: "#f43f5e", icon: "✨", badge: "New" },
+    { title: "Landing Page Builder", desc: "Drag-and-drop landing page builder with 50+ pre-built sections.", cat: "tools", tags: ["Webflow", "React"], price: 89, oldPrice: 119, color: "#3b82f6", icon: "🚀", badge: "Sale" },
   ];
 
-  const grid = document.getElementById("projectsGrid");
+  const grid = document.getElementById("productsGrid");
 
-  function renderProjects(filter = "all") {
+  function renderProducts(filter = "all") {
     grid.innerHTML = "";
-    const filtered = projects.filter((p) => filter === "all" || p.cat === filter);
+    const filtered = products.filter((p) => filter === "all" || p.cat === filter);
     filtered.forEach((p) => {
       const card = document.createElement("article");
-      card.className = "project-card reveal visible";
+      card.className = "product-card reveal";
       card.innerHTML = `
-        <div class="project-thumb" style="background: linear-gradient(135deg, ${p.color}, #a29bfe);">
-          ${p.title.charAt(0)}
+        <div class="product-thumb" style="background: linear-gradient(135deg, ${p.color}, ${p.color}88);">
+          ${p.icon}
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
         </div>
-        <div class="project-body">
+        <div class="product-body">
+          <p class="product-category">${p.cat.replace("-", " ").replace(/\b\w/g, l => l.toUpperCase())}</p>
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
-          <div class="project-tags">
+          <div class="product-tags">
             ${p.tags.map((t) => `<span>${t}</span>`).join("")}
+          </div>
+          <div class="product-footer">
+            <p class="product-price">$${p.price} ${p.oldPrice ? `<span class="old-price">$${p.oldPrice}</span>` : ""}</p>
+            <button class="btn-cart" data-product="${p.title}">Add to Cart</button>
           </div>
         </div>`;
       grid.appendChild(card);
+      // Reveal animation
+      setTimeout(() => card.classList.add("visible"), 50);
     });
   }
-  renderProjects();
+  renderProducts();
 
-  /* ---------- Project filters ---------- */
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
+  /* ---------- Product filters ---------- */
+  const filterBtns = document.querySelectorAll("#productFilters .filter-btn");
+  filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelector(".filter-btn.active").classList.remove("active");
+      filterBtns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderProjects(btn.dataset.filter);
+      renderProducts(btn.dataset.filter);
     });
+  });
+
+  /* ---------- Cart functionality ---------- */
+  const cartCountEl = document.createElement("div");
+  cartCountEl.className = "cart-count";
+  cartCountEl.style.cssText = "display:none; position:fixed; bottom:2rem; right:2rem; background:var(--primary); color:#fff; padding:0.75rem 1.25rem; border-radius:50px; font-weight:600; box-shadow:0 8px 20px rgba(0,0,0,0.2); z-index:200; font-size:0.9rem;";
+  document.body.appendChild(cartCountEl);
+
+  let cartItems = [];
+
+  grid.addEventListener("click", (e) => {
+    if (e.target.classList.contains("btn-cart")) {
+      const product = e.target.dataset.product;
+      cartItems.push(product);
+      updateCart();
+      e.target.textContent = "✓ Added";
+      e.target.style.background = "var(--success)";
+      setTimeout(() => {
+        e.target.textContent = "Add to Cart";
+        e.target.style.background = "";
+      }, 2000);
+    }
+  });
+
+  function updateCart() {
+    if (cartItems.length > 0) {
+      cartCountEl.style.display = "block";
+      cartCountEl.textContent = `🛒 ${cartItems.length} item${cartItems.length > 1 ? "s" : ""} in cart`;
+    } else {
+      cartCountEl.style.display = "none";
+    }
+  }
+
+  /* ---------- Testimonials data + rendering ---------- */
+  const testimonials = [
+    { name: "Sarah Johnson", role: "UI Designer", initials: "SJ", stars: 5, text: "The quality of these products is outstanding. I've used their UI kits for multiple client projects and they always save me hours of work." },
+    { name: "Michael Chen", role: "Full-Stack Developer", initials: "MC", stars: 5, text: "DigiStore has become my go-to resource for digital assets. The documentation is excellent and the support team is incredibly responsive." },
+    { name: "Emily Davis", role: "Freelance Designer", initials: "ED", stars: 5, text: "I've tried many digital product marketplaces, but DigiStore stands out for its curated selection and attention to design quality. Highly recommended!" },
+    { name: "James Wilson", role: "Product Manager", initials: "JW", stars: 5, text: "The templates are not just beautiful, they're also well-organized and easy to customize. Perfect for rapid prototyping and MVPs." },
+    { name: "Lisa Anderson", role: "Creative Director", initials: "LA", stars: 5, text: "Finally, a marketplace that understands what designers need. The icon sets and UI kits are pixel-perfect and incredibly versatile." },
+    { name: "David Park", role: "Startup Founder", initials: "DP", stars: 5, text: "Using DigiStore products helped us launch our SaaS platform 3 weeks ahead of schedule. The value is incredible for the price." },
+  ];
+
+  const testimonialsGrid = document.getElementById("testimonialsGrid");
+
+  testimonials.forEach((t) => {
+    const card = document.createElement("div");
+    card.className = "testimonial-card reveal";
+    card.innerHTML = `
+      <div class="testimonial-header">
+        <div class="testimonial-avatar">${t.initials}</div>
+        <div class="testimonial-info">
+          <h4>${t.name}</h4>
+          <span>${t.role}</span>
+        </div>
+      </div>
+      <div class="testimonial-stars">${"★".repeat(t.stars)}${"☆".repeat(5 - t.stars)}</div>
+      <p>${t.text}</p>`;
+    testimonialsGrid.appendChild(card);
   });
 
   /* ---------- Scroll reveal (IntersectionObserver) ---------- */
@@ -134,78 +182,37 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.1 }
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-  /* ---------- Animated counters ---------- */
-  const counters = document.querySelectorAll(".stat h3");
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          counterObserver.unobserve(entry.target);
-        }
+  /* ---------- FAQ Accordion ---------- */
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const question = item.querySelector(".faq-question");
+    question.addEventListener("click", () => {
+      const isActive = item.classList.contains("active");
+      // Close all
+      faqItems.forEach((i) => {
+        i.classList.remove("active");
+        i.querySelector(".faq-question").setAttribute("aria-expanded", "false");
       });
-    },
-    { threshold: 0.5 }
-  );
-  counters.forEach((c) => counterObserver.observe(c));
-
-  function animateCount(el) {
-    const target = +el.dataset.count;
-    let current = 0;
-    const step = Math.max(1, Math.ceil(target / 40));
-    const timer = setInterval(() => {
-      current += step;
-      if (current >= target) {
-        current = target;
-        clearInterval(timer);
+      // Open clicked if wasn't active
+      if (!isActive) {
+        item.classList.add("active");
+        question.setAttribute("aria-expanded", "true");
       }
-      el.textContent = current + "+";
-    }, 30);
-  }
+    });
+  });
 
-  /* ---------- Contact form validation ---------- */
-  const form = document.getElementById("contactForm");
-  const successMsg = document.getElementById("formSuccess");
-
-  function setError(name, message) {
-    const el = form.querySelector(`.error[data-for="${name}"]`);
-    if (el) el.textContent = message;
-  }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let valid = true;
-
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
-
-    setError("name", "");
-    setError("email", "");
-    setError("message", "");
-
-    if (name.length < 2) {
-      setError("name", "Please enter your name.");
-      valid = false;
-    }
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRe.test(email)) {
-      setError("email", "Please enter a valid email.");
-      valid = false;
-    }
-    if (message.length < 10) {
-      setError("message", "Message should be at least 10 characters.");
-      valid = false;
-    }
-
-    if (valid) {
-      successMsg.classList.add("show");
-      form.reset();
-      setTimeout(() => successMsg.classList.remove("show"), 4000);
-    }
+  /* ---------- Smooth scroll for anchor links ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   });
 });

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Doe — Portfolio</title>
+  <title>DigiStore — Premium Digital Products</title>
+  <meta name="description" content="Premium digital products, templates, and tools to supercharge your workflow." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,17 +14,17 @@
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <nav class="nav-inner">
-      <a href="#home" class="logo">Alex<span>.</span></a>
+      <a href="#home" class="logo">Digi<span>Store</span></a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
 
       <div class="nav-right">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        <a href="#products" class="btn btn-primary btn-sm">Shop Now</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -34,124 +35,220 @@
   <!-- Hero -->
   <section class="hero" id="home">
     <div class="hero-content">
-      <p class="hero-greeting">Hi there, I'm</p>
-      <h1 class="hero-name">Alex Doe</h1>
-      <h2 class="hero-role">I build <span id="typed"></span></h2>
+      <p class="hero-greeting">Welcome to</p>
+      <h1 class="hero-name">DigiStore</h1>
+      <h2 class="hero-role">Premium digital products for <span id="typed"></span></h2>
       <p class="hero-desc">
-        A front-end developer passionate about creating clean, accessible, and
-        delightful digital experiences that people love to use.
+        Discover handcrafted templates, UI kits, icons, and productivity tools designed to help you build faster and launch smarter.
       </p>
       <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <a href="#products" class="btn btn-primary">Browse Products</a>
+        <a href="#features" class="btn btn-outline">Learn More</a>
       </div>
-      <div class="socials">
-        <a href="#" aria-label="GitHub">GitHub</a>
-        <a href="#" aria-label="LinkedIn">LinkedIn</a>
-        <a href="#" aria-label="Twitter">Twitter</a>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <h3>12K+</h3>
+          <p>Happy Customers</p>
+        </div>
+        <div class="hero-stat">
+          <h3>50+</h3>
+          <p>Products</p>
+        </div>
+        <div class="hero-stat">
+          <h3>4.9</h3>
+          <p>Avg. Rating</p>
+        </div>
       </div>
     </div>
     <div class="hero-visual">
       <div class="blob"></div>
-      <div class="avatar">AD</div>
+      <div class="hero-image">📦</div>
     </div>
   </section>
 
-  <!-- About -->
-  <section class="section" id="about">
+  <!-- Trusted By -->
+  <section class="section section-alt" id="trusted">
     <div class="section-head reveal">
-      <span class="eyebrow">01 — About</span>
-      <h2>A little about me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>
-          I'm a developer who enjoys turning complex problems into simple,
-          beautiful interfaces. With a background in design and code, I bridge
-          the gap between aesthetics and functionality.
-        </p>
-        <p>
-          When I'm not coding, you'll find me sketching UI ideas, reading about
-          new tech, or hunting for the perfect cup of coffee.
-        </p>
-        <div class="skills">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>React</span>
-          <span>Node.js</span>
-          <span>Figma</span>
-        </div>
-      </div>
-      <div class="stats reveal">
-        <div class="stat">
-          <h3 data-count="5">0</h3>
-          <p>Years Experience</p>
-        </div>
-        <div class="stat">
-          <h3 data-count="48">0</h3>
-          <p>Projects Done</p>
-        </div>
-        <div class="stat">
-          <h3 data-count="30">0</h3>
-          <p>Happy Clients</p>
-        </div>
-        <div class="stat">
-          <h3 data-count="12">0</h3>
-          <p>Awards Won</p>
-        </div>
-      </div>
+      <span class="eyebrow">Trusted By</span>
+      <p class="trusted-logos">
+        <span class="logo-item">Stripe</span>
+        <span class="logo-item">Notion</span>
+        <span class="logo-item">Figma</span>
+        <span class="logo-item">Vercel</span>
+        <span class="logo-item">Linear</span>
+      </p>
     </div>
   </section>
 
-  <!-- Projects -->
-  <section class="section" id="projects">
+  <!-- Products -->
+  <section class="section" id="products">
     <div class="section-head reveal">
-      <span class="eyebrow">02 — Projects</span>
-      <h2>Featured work</h2>
+      <span class="eyebrow">01 — Products</span>
+      <h2>Our Best-Selling Products</h2>
+      <p class="section-sub">High-quality digital assets crafted with care for creators and developers.</p>
     </div>
-    <div class="filters reveal">
+    <div class="filters reveal" id="productFilters">
       <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="web">Web</button>
-      <button class="filter-btn" data-filter="app">App</button>
-      <button class="filter-btn" data-filter="design">Design</button>
+      <button class="filter-btn" data-filter="templates">Templates</button>
+      <button class="filter-btn" data-filter="ui-kits">UI Kits</button>
+      <button class="filter-btn" data-filter="icons">Icons</button>
+      <button class="filter-btn" data-filter="tools">Tools</button>
     </div>
-    <div class="projects-grid" id="projectsGrid"><!-- injected by JS --></div>
+    <div class="products-grid" id="productsGrid"><!-- injected by JS --></div>
   </section>
 
-  <!-- Contact -->
-  <section class="section" id="contact">
+  <!-- Features -->
+  <section class="section section-alt" id="features">
     <div class="section-head reveal">
-      <span class="eyebrow">03 — Contact</span>
-      <h2>Let's work together</h2>
+      <span class="eyebrow">02 — Why Choose Us</span>
+      <h2>Everything you need to build faster</h2>
+      <p class="section-sub">We focus on quality, usability, and design to give you the best digital products.</p>
     </div>
-    <form class="contact-form reveal" id="contactForm" novalidate>
-      <div class="form-row">
-        <div class="field">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Jane Smith" />
-          <small class="error" data-for="name"></small>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="jane@email.com" />
-          <small class="error" data-for="email"></small>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎨</div>
+        <h3>Premium Design</h3>
+        <p>Every product is crafted by expert designers with attention to detail and modern aesthetics.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Download</h3>
+        <p>Get immediate access to your files after purchase. No waiting, no hassle.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔄</div>
+        <h3>Free Updates</h3>
+        <p>Buy once and get lifetime access to all future updates and improvements.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">💬</div>
+        <h3>24/7 Support</h3>
+        <p>Our dedicated support team is here to help you with any questions or issues.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure Payments</h3>
+        <p>All transactions are secured with industry-standard encryption and trusted gateways.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📄</div>
+        <h3>Well Documented</h3>
+        <p>Every product comes with detailed documentation to help you get started quickly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 — Testimonials</span>
+      <h2>Loved by creators worldwide</h2>
+      <p class="section-sub">See what our customers have to say about our products.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonialsGrid">
+      <!-- injected by JS -->
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 — FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-sub">Got questions? We've got answers.</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          <span>What file formats do your products include?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Most products include multiple formats such as Figma, Sketch, Adobe XD, PNG, SVG, and sometimes PDF or code files. Each product page lists all included formats.</p>
         </div>
       </div>
-      <div class="field">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..."></textarea>
-        <small class="error" data-for="message"></small>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          <span>Can I use the products for commercial projects?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! All products come with a commercial license that allows you to use them in personal and commercial projects. Please check the specific license terms on each product page.</p>
+        </div>
       </div>
-      <button type="submit" class="btn btn-primary">Send Message</button>
-      <p class="form-success" id="formSuccess">Thanks! Your message has been sent. 🎉</p>
-    </form>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          <span>How do I access my purchased products?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>After purchase, you'll receive an email with a download link. You can also access all your purchases anytime from your account dashboard.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          <span>Do you offer refunds?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, we offer a 14-day money-back guarantee. If you're not satisfied with your purchase, contact our support team and we'll process a full refund.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          <span>Are updates really free forever?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely! Once you purchase a product, you get lifetime access to all future updates and improvements at no additional cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-cta">
+    <div class="cta-card reveal">
+      <h2>Ready to supercharge your workflow?</h2>
+      <p>Join thousands of creators and developers who are already using our products to build amazing things.</p>
+      <a href="#products" class="btn btn-primary btn-lg">Start Shopping Now</a>
+    </div>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
-    <p>© <span id="year"></span> Alex Doe. Built with HTML, CSS & JavaScript.</p>
-    <a href="#home" class="back-top">Back to top ↑</a>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Digi<span>Store</span></a>
+        <p>Premium digital products for creators and developers.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Products</h4>
+          <a href="#">Templates</a>
+          <a href="#">UI Kits</a>
+          <a href="#">Icons</a>
+          <a href="#">Tools</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">License</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> DigiStore. All rights reserved.</p>
+      </div>
+    </div>
   </footer>
 
   <script src="script.js"></script>
